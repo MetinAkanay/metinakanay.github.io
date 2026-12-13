@@ -26,8 +26,9 @@
 <ul>
 <li><b>Hesap bilgileri:</b> Oyun hesabının kimliği. Misafir olarak oynarsan sadece bu kimlik oluşur. Google ile (ileride Apple ile) giriş yaparsan, bu hizmetin bize ilettiği e-posta adresi ve ad.</li>
 <li><b>Oyun bilgileri:</b> şirket adı, görünen adın, oyuncu kodun, kayıtta kendin seçtiğin ülke, il ve ilçe (konum servisi ya da GPS kullanılmaz), oyun içi para, stok, binalar, ilanlar, kargolar ve oyun içi işlem geçmişi.</li>
+<li><b>İşlem defteri:</b> oyun içi her para ve mal hareketi (ne, ne zaman, ne kadar, sonraki bakiye) değiştirilemeyen bir kayıt olarak Google Cloud Logging'e yazılır. Hileyi incelemek, hataları geri almak ve itirazları çözmek için kullanılır.</li>
 <li><b>Destek yazışmaları:</b> oyun içi destek sohbetine yazdığın mesajlar.</li>
-<li><b>Cihaz kimliğinin özeti (hile önleme):</b> Android'de ANDROID_ID, iPhone'da "identifierForVendor" değerinin geri çevrilemez bir özeti (SHA-256). Kimliğin kendisini saklamayız. Ayrıntı 4. maddede.</li>
+<li><b>Cihaz kimliğinin özeti (hile önleme):</b> Android'de ANDROID_ID değerinin, iPhone'da ise uygulamanın telefonun güvenli anahtar zincirinde (Keychain) sakladığı rastgele kimliğin geri çevrilemez bir özeti (SHA-256). Kimliğin kendisini saklamayız. Ayrıntı 4. maddede.</li>
 <li><b>Cihaz bütünlüğü doğrulaması:</b> Firebase App Check, Google Play Integrity ve Apple App Attest aracılığıyla, isteğin değiştirilmemiş resmi uygulamadan ve gerçek bir cihazdan geldiği doğrulanır.</li>
 <li><b>Teknik kayıtlar:</b> çökme ve hata raporları (Firebase Crashlytics: cihaz modeli, işletim sistemi sürümü, hata anındaki teknik bilgiler, Crashlytics kurulum kimliği) ve sunucu istek kayıtları (IP adresi, zaman, istek türü).</li>
 <li><b>Bildirim anahtarı:</b> bildirim gönderebilmek için cihazına ait Firebase Cloud Messaging anahtarı (bildirim iznini kapatabilirsin).</li>
@@ -67,6 +68,7 @@
 <li>Hesap ve oyun verileri: hesabın açık olduğu sürece. Hesabını silince hemen silinir.</li>
 <li>Yedekler: veritabanı yedekleri ve geri yükleme kayıtları en fazla 7 gün tutulur, sonra kendiliğinden silinir. Silinen bir hesap en geç bu süre sonunda yedeklerden de kalkar.</li>
 <li>Cihaz kimliği özeti ve hesap kapatma kayıtları: oyunun güvenliği için, hesap silinse de en fazla 12 ay.</li>
+<li>İşlem defteri kayıtları: en fazla 12 ay, sonra kendiliğinden silinir.</li>
 <li>Destek yazışmaları: son mesajdan itibaren en fazla 12 ay.</li>
 <li>Sunucu istek kayıtları: en fazla 30 gün. Çökme raporları: en fazla 90 gün.</li>
 </ul>
@@ -101,8 +103,9 @@
 <ul>
 <li><b>Account:</b> your game account ID. Guest play creates only this ID. If you sign in with Google (later also Apple), the email address and name that service shares with us.</li>
 <li><b>Game data:</b> company name, display name, player code, the country, province and district you choose at sign-up (no GPS or location services), in-game money, stock, buildings, listings, shipments and in-game transaction history.</li>
+<li><b>Transaction ledger:</b> every in-game money and item movement (what, when, how much, resulting balance) is written as a tamper-proof record to Google Cloud Logging, used to investigate cheating, reverse errors and resolve disputes.</li>
 <li><b>Support messages</b> you send through the in-game support chat.</li>
-<li><b>A hash of your device ID (anti-cheat):</b> a one-way SHA-256 hash of ANDROID_ID on Android or identifierForVendor on iPhone. We do not store the ID itself. See section 4.</li>
+<li><b>A hash of your device ID (anti-cheat):</b> a one-way SHA-256 hash of ANDROID_ID on Android, or on iPhone of a random ID the app keeps in the device Keychain. We do not store the ID itself. See section 4.</li>
 <li><b>Device integrity checks:</b> Firebase App Check with Google Play Integrity and Apple App Attest confirm that requests come from the genuine app on a real device.</li>
 <li><b>Technical logs:</b> crash reports (Firebase Crashlytics: device model, OS version, technical state at the time of the crash, Crashlytics installation ID) and server request logs (IP address, time, request type).</li>
 <li><b>Notification token</b> from Firebase Cloud Messaging, so we can send notifications (you can turn notifications off).</li>
@@ -135,6 +138,7 @@
 <li>Account and game data: while your account exists; deleted immediately when you delete your account.</li>
 <li>Backups: database backups and restore records are kept for at most 7 days, then removed automatically.</li>
 <li>Device ID hash and account closure records: up to 12 months, even after account deletion, for game security.</li>
+<li>Transaction ledger records: up to 12 months, then removed automatically.</li>
 <li>Support messages: up to 12 months after the last message.</li>
 <li>Server request logs: up to 30 days. Crash reports: up to 90 days.</li>
 </ul>
