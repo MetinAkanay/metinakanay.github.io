@@ -31,6 +31,7 @@
 <li><b>Cihaz kimliğinin özeti (hile önleme):</b> Android'de ANDROID_ID değerinin, iPhone'da ise uygulamanın telefonun güvenli anahtar zincirinde (Keychain) sakladığı rastgele kimliğin geri çevrilemez bir özeti (SHA-256). Kimliğin kendisini saklamayız. Ayrıntı 4. maddede.</li>
 <li><b>Cihaz bütünlüğü doğrulaması:</b> Firebase App Check, Google Play Integrity ve Apple App Attest aracılığıyla, isteğin değiştirilmemiş resmi uygulamadan ve gerçek bir cihazdan geldiği doğrulanır.</li>
 <li><b>Teknik kayıtlar:</b> çökme ve hata raporları (Firebase Crashlytics: cihaz modeli, işletim sistemi sürümü, hata anındaki teknik bilgiler, Crashlytics kurulum kimliği) ve sunucu istek kayıtları (IP adresi, zaman, istek türü).</li>
+<li><b>Kullanım istatistikleri (Firebase Analytics):</b> oyun içindeki olaylar (ör. ilk satış, seviye atlama, rehber adımı, video izleme), açtığın ekranlar ve ekranda kalma süresi, oturum sayısı ve süresi, cihaz ve işletim sistemi türü, uygulama sürümü ve yaklaşık ülke (IP adresinden; kesin konum alınmaz). Olaylar oyun hesabının kimliğiyle eşleştirilir; adın, e-posta adresin ve şirket adın gönderilmez. Reklam kimliği bu amaçla toplanmaz.</li>
 <li><b>Bildirim anahtarı:</b> bildirim gönderebilmek için cihazına ait Firebase Cloud Messaging anahtarı (bildirim iznini kapatabilirsin).</li>
 <li><b>Reklam verileri:</b> Ödüllü videolar Google AdMob ve aracılık ortağı Unity Ads ile gösterilir. Bu hizmetler reklam kimliği, IP adresi ve cihaz bilgisi işleyebilir. iPhone'da izin vermezsen (App Tracking Transparency) reklam kimliği kullanılmaz. Videonun sonuna kadar izlendiğini sunucumuz, AdMob'un imzalı doğrulamasıyla kontrol eder.</li>
 <li><b>Satın almalar (eklendiğinde):</b> mağazanın verdiği satın alma makbuzu ve ürün bilgisi. Kart ve ödeme bilgilerin Apple, Google ya da Huawei'de kalır, bize gelmez.</li>
@@ -42,6 +43,7 @@
 <tr><td>Hesabını açmak, oyunu oynatmak, ilerlemeni saklamak, oyuncular arası pazarı çalıştırmak</td><td>Sözleşmenin kurulması ve ifası</td></tr>
 <tr><td>Hile, bot, sahte istek ve dolandırıcılığı önlemek; kapatılan hesapların tekrar açılmasını engellemek</td><td>Meşru menfaat (oyunu herkes için adil ve güvenli tutmak)</td></tr>
 <tr><td>Hataları düzeltmek, sunucuyu çalışır ve hızlı tutmak</td><td>Meşru menfaat</td></tr>
+<tr><td>Oyunu geliştirmek: oyuncuların nerede takıldığını, sıkıldığını ya da oyunu bıraktığını anlamak (Firebase Analytics)</td><td>Meşru menfaat</td></tr>
 <tr><td>Destek taleplerini yanıtlamak</td><td>Sözleşmenin ifası</td></tr>
 <tr><td>Ödüllü reklam göstermek</td><td>Sözleşmenin ifası; kişiselleştirilmiş reklam ve reklam kimliği için açık rıza (izin istenir, istediğin zaman geri alabilirsin)</td></tr>
 <tr><td>Bildirim göndermek</td><td>Açık rıza (telefonun bildirim izni)</td></tr>
@@ -54,7 +56,7 @@
 <h2>5. Verilerini kimlerle paylaşıyoruz?</h2>
 <p>Verilerini yalnızca Oyun'u çalıştırmak için kullandığımız hizmet sağlayıcılarla paylaşırız:</p>
 <ul>
-<li><b>Google (Firebase, Google Cloud, AdMob, Play Integrity):</b> sunucu, veritabanı, giriş, çökme raporu, bildirim, reklam ve cihaz doğrulama. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik</a> · <a href="https://policies.google.com/privacy">Google gizlilik</a></li>
+<li><b>Google (Firebase, Google Cloud, Firebase Analytics, AdMob, Play Integrity):</b> sunucu, veritabanı, giriş, çökme raporu, kullanım istatistikleri, bildirim, reklam ve cihaz doğrulama. Kullanım istatistikleri reklam ya da hedefleme için kullanılmaz ve satılmaz. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik</a> · <a href="https://policies.google.com/privacy">Google gizlilik</a></li>
 <li><b>Unity Technologies (Unity Ads):</b> reklam. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity gizlilik</a></li>
 <li><b>Apple, Google Play, Huawei AppGallery:</b> uygulama dağıtımı, giriş ve satın alma.</li>
 </ul>
@@ -71,6 +73,7 @@
 <li>İşlem defteri kayıtları: en fazla 12 ay, sonra kendiliğinden silinir.</li>
 <li>Destek yazışmaları: son mesajdan itibaren en fazla 12 ay.</li>
 <li>Sunucu istek kayıtları: en fazla 30 gün. Çökme raporları: en fazla 90 gün.</li>
+<li>Kullanım istatistikleri (Firebase Analytics): ayrıntılı olay kayıtları en fazla 2 ay, sonra kendiliğinden silinir. Raporlardaki toplu ve kimliksiz sayılar (ör. günlük oyuncu sayısı) daha uzun kalabilir.</li>
 </ul>
 
 <h2>8. Hakların</h2>
@@ -108,6 +111,7 @@
 <li><b>A hash of your device ID (anti-cheat):</b> a one-way SHA-256 hash of ANDROID_ID on Android, or on iPhone of a random ID the app keeps in the device Keychain. We do not store the ID itself. See section 4.</li>
 <li><b>Device integrity checks:</b> Firebase App Check with Google Play Integrity and Apple App Attest confirm that requests come from the genuine app on a real device.</li>
 <li><b>Technical logs:</b> crash reports (Firebase Crashlytics: device model, OS version, technical state at the time of the crash, Crashlytics installation ID) and server request logs (IP address, time, request type).</li>
+<li><b>Usage statistics (Firebase Analytics):</b> in-game events (e.g. first sale, level up, tutorial step, watching a video), the screens you open and how long you stay on them, number and length of sessions, device and OS type, app version and approximate country (derived from your IP address; no precise location). Events are linked to your game account ID; your name, email address and company name are not sent. The advertising ID is not collected for this purpose.</li>
 <li><b>Notification token</b> from Firebase Cloud Messaging, so we can send notifications (you can turn notifications off).</li>
 <li><b>Advertising data:</b> rewarded videos are served by Google AdMob and its mediation partner Unity Ads, which may process your advertising ID, IP address and device information. On iPhone, the advertising ID is not used unless you allow it through App Tracking Transparency. Our server verifies completed videos with AdMob's signed server-side verification.</li>
 <li><b>Purchases (when added):</b> the store receipt and product information. Your card and payment details stay with Apple, Google or Huawei and never reach us.</li>
@@ -118,6 +122,7 @@
 <li>To create your account, run the game, save your progress and operate the player market (performance of our contract with you).</li>
 <li>To prevent cheating, bots, forged requests and fraud, and to stop closed accounts from returning (legitimate interest in a fair and safe game).</li>
 <li>To fix bugs and keep the servers fast and available (legitimate interest).</li>
+<li>To improve the game by understanding where players get stuck, get bored or stop playing, using Firebase Analytics (legitimate interest).</li>
 <li>To answer support requests (contract).</li>
 <li>To show rewarded ads (contract); personalised ads and the advertising ID only with your consent, which you can withdraw at any time.</li>
 <li>To send notifications (your consent through the phone's notification permission).</li>
@@ -128,7 +133,7 @@
 <div class="box">To prevent cheating and fraud, we store a one-way hash of your device's system ID; we never store the ID itself. The hash is used only to stop closed accounts from being recreated on the same device and to review suspicious activity. It is never used for advertising, tracking or profiling, and it is never shared. Suspicious activity is reviewed by a person; accounts clearly using cheat tools or forged requests may be closed, and the reason is shown to you in the game. You can appeal by email.</div>
 
 <h2>5. Who we share data with</h2>
-<p>Only with service providers we use to run the Game: Google (Firebase, Google Cloud, AdMob, Play Integrity; <a href="https://policies.google.com/privacy">privacy</a>), Unity Technologies (Unity Ads; <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">privacy</a>), and Apple, Google Play and Huawei AppGallery for distribution, sign-in and purchases. Other players can see only your company name, display name, player code, chosen region and your market listings. We may disclose data to authorities when the law requires it.</p>
+<p>Only with service providers we use to run the Game: Google (Firebase, Google Cloud, Firebase Analytics, AdMob, Play Integrity; usage statistics are never used for advertising or targeting and are never sold; <a href="https://policies.google.com/privacy">privacy</a>), Unity Technologies (Unity Ads; <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">privacy</a>), and Apple, Google Play and Huawei AppGallery for distribution, sign-in and purchases. Other players can see only your company name, display name, player code, chosen region and your market listings. We may disclose data to authorities when the law requires it.</p>
 
 <h2>6. International transfers</h2>
 <p>Game servers and the database run in Google Cloud data centres in the European Union (Belgium, europe-west1); advertising and crash reporting services may also use servers in other countries. Transfers rely on the providers' standard contractual safeguards.</p>
@@ -141,6 +146,7 @@
 <li>Transaction ledger records: up to 12 months, then removed automatically.</li>
 <li>Support messages: up to 12 months after the last message.</li>
 <li>Server request logs: up to 30 days. Crash reports: up to 90 days.</li>
+<li>Usage statistics (Firebase Analytics): detailed event records for up to 2 months, then removed automatically. Aggregated, non-identifying figures in reports (e.g. daily player counts) may be kept longer.</li>
 </ul>
 
 <h2>8. Your rights</h2>
